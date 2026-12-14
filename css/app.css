@@ -62,7 +62,7 @@ h1{font:700 40px/1.02 var(--serif);letter-spacing:-.6px;margin-top:4px}
 .ctop{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 14px 10px}
 .sec{font:700 11.5px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
 .src{color:var(--mute);font-size:13px;text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ph{position:relative;aspect-ratio:4/5;background:var(--cb);overflow:hidden}
+.ph{position:relative;width:100%;aspect-ratio:4/5;max-height:85vh;background:var(--cb);overflow:hidden}/* max-height: a phone in landscape keeps the photo inside one screen (cropped by object-fit) */
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:var(--cb)}
 .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.45) 45%,rgba(0,0,0,0));pointer-events:none}
 .ph.solid img{display:none}
