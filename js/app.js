@@ -162,7 +162,7 @@ function chips(){
 
 function feed(){
  if(!S.index){
-  if(S.err)return '<div class="msg"><p>'+esc(S.err)+'</p>'+(S.errCode==='damaged'?'':'<button class="btn" data-a="refresh">Refresh</button>')+'</div>';
+  if(S.err)return '<div class="msg"><p>'+esc(S.err)+'</p><button class="btn" data-a="refresh">Refresh</button></div>';
   return '<div class="skel" role="img" aria-label="Loading the news"></div>'}
  var h='';
  if(S.err)h+='<p class="note bad" role="alert">'+esc(S.err)+'</p>';
