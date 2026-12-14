@@ -71,13 +71,14 @@ function cleanItem(x){
  if(x.hidden===true||/^true$/i.test(str(x.hidden)))return null;/* hidden: taken out of the feed without deleting the row */
  var o={id:str(x.id),day:str(x.day),section:str(x.section).toLowerCase(),headline:str(x.headline),summary:str(x.summary),who:str(x.who),line:str(x.line),
   source:str(x.source),url:safeUrl(x.url),published:str(x.published),kind:str(x.kind).toLowerCase(),img:safeUrl(x.img),img_fallback:safeUrl(x.img_fallback),img_credit:str(x.img_credit),added:str(x.added)};
+ o.at=Date.parse(o.added)||0;/* a missing or broken added time sorts as oldest within its day */
  if(!o.id||!o.headline||!parseDay(o.day)||!LABEL[o.section])return null;
  return o}
 function addItems(list){
  var seen={};S.items.forEach(function(x){seen[x.id]=1});
  list.forEach(function(x){var o=cleanItem(x);if(o&&!seen[o.id]){seen[o.id]=1;S.items.push(o)}});
- /* newest day first; within a day in the order the update wrote them (01 is the lead story) */
- S.items.sort(function(a,b){return b.day.localeCompare(a.day)||a.id.localeCompare(b.id)})}
+ /* newest day first; within a day the stories added later on top; within one batch in id order (01 is the lead story) */
+ S.items.sort(function(a,b){return b.day.localeCompare(a.day)||b.at-a.at||a.id.localeCompare(b.id)})}
 function readMonth(m){
  return getJSON('data/'+m+'.json').then(function(r){
   if(!r.json||!Array.isArray(r.json.items))throw fail('damaged');
