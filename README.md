@@ -33,8 +33,8 @@ The app fetches the data with `cache: 'no-store'`, so new stories show on the ne
 
 When any app file changes (not `data/`), raise the version number by one in all of these places, so the iPhone and iPad pick up the new files:
 
-- `sw.js`: `V` (`news-v2`)
+- `sw.js`: `V` (`news-v3`)
 - `sw.js`: the `?v=` on `css/app.css` and `js/app.js` in `FILES`
 - `index.html`: the `?v=` on `css/app.css` (the `<link>`) and on `js/app.js` (the `<script>`)
 
-All five must be the same number. The current version is 2.
+All five must be the same number. The current version is 3.

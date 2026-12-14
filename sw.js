@@ -1,8 +1,8 @@
 /* News Watch offline shell. The app files are kept so it opens without a connection (bump V when any file changes).
    data/*.json: network first; when there is no connection the saved copy is returned, marked with X-News-Cache: 1
    so the page can say it is showing the saved copy. Photos from other sites are never cached here. */
-var V='news-v2',DATA='news-data';/* version: bump V together with the ?v= in FILES below and in index.html (css and js) */
-var FILES=['./','index.html','css/app.css?v=2','js/app.js?v=2','manifest.webmanifest','icons/icon-192.png','icons/apple-touch-icon.png'];/* version: bump the ?v= together with V above and the ?v= in index.html */
+var V='news-v3',DATA='news-data';/* version: bump V together with the ?v= in FILES below and in index.html (css and js) */
+var FILES=['./','index.html','css/app.css?v=3','js/app.js?v=3','manifest.webmanifest','icons/icon-192.png','icons/apple-touch-icon.png'];/* version: bump the ?v= together with V above and the ?v= in index.html */
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES.map(function(f){return new Request(f,{cache:'reload'})}))})/* reload: skip the browser cache so an update never stores old files */.then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V&&x!==DATA}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 function fromCopy(key,orElse){/* orElse: what to answer when there is no saved copy (default: a network error) */
