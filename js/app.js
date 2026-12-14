@@ -83,7 +83,7 @@ function load(){
  if(S.busy)return;
  var again=S.at>0;/* a Refresh or reload after the first try */
  S.busy=true;S.at=Date.now();S.err='';S.errCode='';S.moreErr='';busyIcon(true);
- var cached=false,first=!S.index;
+ var cached=false,first=!S.index,want=Math.max(1,S.loaded);/* keep the months already opened with Show earlier */
  if(first)render();
  getJSON('data/index.json').then(function(r){
   var j=r.json;cached=r.cached;
@@ -91,11 +91,13 @@ function load(){
   var months=j.months.map(str).filter(function(m){return /^\d{4}-\d{2}$/.test(m)});
   months.sort().reverse();
   var idx={updated:str(j.updated),months:months};
-  if(!months.length)return {idx:idx,items:[]};
-  return readMonth(months[0]).then(function(m){if(m.cached)cached=true;return {idx:idx,items:m.json.items}})
+  var pick=months.slice(0,want);
+  return Promise.all(pick.map(readMonth)).then(function(rs){
+   var items=[];rs.forEach(function(m){if(m.cached)cached=true;items=items.concat(m.json.items)});
+   return {idx:idx,items:items,n:pick.length}})
  }).then(function(res){
   var hadUpdated=S.index&&S.index.updated;
-  S.index=res.idx;S.items=[];S.loaded=res.idx.months.length?1:0;addItems(res.items);
+  S.index=res.idx;S.items=[];S.loaded=res.n;addItems(res.items);
   S.note=cached?cachedNote():'';
   if(!first&&!cached)toast(hadUpdated===res.idx.updated?'Up to date.':'Updated.');
   else if(again&&cached&&navigator.onLine===false)toast('Still offline.');
