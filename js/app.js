@@ -13,7 +13,7 @@ var KIND={plan:'Plan, not final',study:'Study'};
 var DATA_CACHE='news-data',CHIP_KEY='news-chip';
 var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 var MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
-var S={index:null,items:[],loaded:0,busy:false,more:false,err:'',errCode:'',note:'',moreErr:'',chip:'all'};
+var S={index:null,items:[],loaded:0,busy:false,more:false,err:'',errCode:'',note:'',moreErr:'',chip:'all',at:0};/* at: when load() last ran */
 var IMG={};/* item id -> 1 when the fallback photo is showing, 2 when only the colour block is left */
 
 /* ---------- small helpers ---------- */
@@ -79,7 +79,7 @@ function readMonth(m){
 
 function load(){
  if(S.busy)return;
- S.busy=true;S.err='';S.errCode='';S.moreErr='';busyIcon(true);
+ S.busy=true;S.at=Date.now();S.err='';S.errCode='';S.moreErr='';busyIcon(true);
  var cached=false,first=!S.index;
  if(first)render();
  getJSON('data/index.json').then(function(r){
@@ -208,6 +208,8 @@ document.addEventListener('click',function(e){
   copyText(x.line).then(function(){toast('Copied')},function(){toast("Couldn't copy. Press and hold the text to copy it.")})}});
 document.addEventListener('error',onImgError,true);
 window.addEventListener('online',function(){if(S.note||S.err)load()});
+/* the iPhone keeps a Home Screen app alive for hours, so reload when it comes back after 30 minutes (the morning open shows the new day) */
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-S.at>30*60e3)load()});
 
 /* ---------- start ---------- */
 (function(){
