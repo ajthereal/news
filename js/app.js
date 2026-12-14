@@ -46,20 +46,22 @@ function fail(code){var e=new Error(code);e.code=code;return e}
 function saveCopy(path,text){if(!window.caches)return;caches.open(DATA_CACHE).then(function(c){return c.put(path,new Response(text,{headers:{'Content-Type':'application/json'}}))}).catch(function(){})}
 function readCopy(path){if(!window.caches)return Promise.resolve(null);return caches.open(DATA_CACHE).then(function(c){return c.match(path)}).then(function(r){return r?r.text():null}).catch(function(){return null})}
 function parse(text){try{return JSON.parse(text)}catch(e){throw fail('damaged')}}
+function fromSaved(path,code){
+ return readCopy(path).then(function(t){if(t==null)throw fail(code);return {json:parse(t),cached:true}})}
 function getJSON(path){
  return fetch(path,{cache:'no-store'}).then(function(r){
-  if(!r.ok)throw fail('http');
+  if(!r.ok)return fromSaved(path,'http');/* server error (404, 5xx): the saved copy if there is one */
   var cached=r.headers.get('X-News-Cache')==='1';/* sw.js marks answers it took from the saved copy */
   return r.text().then(function(t){var j=parse(t);if(!cached)saveCopy(path,t);return {json:j,cached:cached}})
  },function(){
   /* no connection and no service worker to answer: read the saved copy directly */
-  return readCopy(path).then(function(t){if(t==null)throw fail(navigator.onLine===false?'offline':'net');return {json:parse(t),cached:true}})})}
+  return fromSaved(path,navigator.onLine===false?'offline':'net')})}
 function why(e){
  var c=e&&e.code;
  if(c==='damaged')return 'The news file is damaged, so nothing could be shown. The next morning update should fix it.';
  if(c==='offline')return "You're offline and there is no copy saved on this "+deviceName()+" yet. Connect to the internet and try Refresh.";
  return "Couldn't load the news. Check your connection and try Refresh."}
-function cachedNote(){return navigator.onLine===false?"You're offline. Showing the copy saved on this "+deviceName()+'.':"Couldn't reach the news just now. Showing the copy saved on this "+deviceName()+'.'}
+function cachedNote(){return navigator.onLine===false?"You're offline. Showing the copy saved on this "+deviceName()+'.':"Couldn't reach the news server. Showing the copy saved on this "+deviceName()+'.'}
 
 function cleanItem(x){
  if(!x||typeof x!=='object')return null;
