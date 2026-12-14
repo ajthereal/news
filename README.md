@@ -13,7 +13,7 @@ Live at https://ajthereal.github.io/news/ (GitHub Pages, plain HTML/CSS/JS, no b
 Item fields (also the Sheet column order): `id, day, section, headline, summary, who, line, source, url, published, kind, img, img_fallback, img_credit, added`.
 `section` is `business`, `health`, `nuskin` or `industry`; `kind` is `news`, `plan` or `study`.
 
-The files in `data/` right now are samples with example.com links; the first daily update replaces them.
+The files in `data/` hold the real daily stories, written by the daily update below. Don't edit them by hand.
 
 ## How the daily update adds items
 
@@ -24,7 +24,7 @@ A separate morning job (not part of this repo's code):
 3. Appends the same rows to the `news` tab of HQ Data.
 4. Commits and pushes. GitHub Pages publishes within a minute or two.
 
-The app fetches the data with `cache: 'no-store'`, so new stories show on the next open or after tapping Refresh.
+The app fetches the data with `cache: 'no-store'`, so new stories show on the next open, when the app comes back after 30 minutes or more, or after tapping Refresh.
 
 ## Releasing a change
 
