@@ -24,4 +24,14 @@ A separate morning job (not part of this repo's code):
 3. Appends the same rows to the `news` tab of HQ Data.
 4. Commits and pushes. GitHub Pages publishes within a minute or two.
 
-The app fetches the data with `cache: 'no-store'`, so new stories show on the next open or after tapping Refresh. When app files change (not data), bump `V` in `sw.js` and the `?v=` numbers in `index.html` and `sw.js`.
+The app fetches the data with `cache: 'no-store'`, so new stories show on the next open or after tapping Refresh.
+
+## Releasing a change
+
+When any app file changes (not `data/`), raise the version number by one in all of these places, so the iPhone and iPad pick up the new files:
+
+- `sw.js`: `V` (`news-v2`)
+- `sw.js`: the `?v=` on `css/app.css` and `js/app.js` in `FILES`
+- `index.html`: the `?v=` on `css/app.css` (the `<link>`) and on `js/app.js` (the `<script>`)
+
+All five must be the same number. The current version is 2.
