@@ -221,8 +221,8 @@ function more(){/* the Load more / Try again button */
  S.stop=false;S.moreErr='';
  if(S.shown.length<visible().length){append(PAGE);drawEnd();soon()}else loadMore()}
 function anchor(){/* the first card showing under the chips, and where it is on screen */
- if(window.scrollY<1)return null;
  var top=document.getElementById('chips').getBoundingClientRect().bottom,cs=document.querySelectorAll('#list .card');
+ if(window.scrollY<1||!cs.length||cs[0].getBoundingClientRect().top>=top-1)return null;/* the top of the feed is in view: let new cards show there */
  for(var i=0;i<cs.length;i++){var r=cs[i].getBoundingClientRect();if(r.bottom>top)return {id:cs[i].getAttribute('data-id'),y:r.top}}
  return null}
 function render(keep){
