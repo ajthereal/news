@@ -81,6 +81,7 @@ function readMonth(m){
 
 function load(){
  if(S.busy)return;
+ var again=S.at>0;/* a Refresh or reload after the first try */
  S.busy=true;S.at=Date.now();S.err='';S.errCode='';S.moreErr='';busyIcon(true);
  var cached=false,first=!S.index;
  if(first)render();
@@ -97,9 +98,11 @@ function load(){
   S.index=res.idx;S.items=[];S.loaded=res.idx.months.length?1:0;addItems(res.items);
   S.note=cached?cachedNote():'';
   if(!first&&!cached)toast(hadUpdated===res.idx.updated?'Up to date.':'Updated.');
+  else if(again&&cached&&navigator.onLine===false)toast('Still offline.');
  }).catch(function(e){
   S.err=why(e);S.errCode=e.code||'';
-  if(S.index&&e.code!=='damaged'){S.note='';toast(S.err)}/* keep showing what is already on screen */
+  if(S.index&&e.code!=='damaged'){S.note='';toast(e.code==='offline'?'Still offline.':S.err)}/* keep showing what is already on screen */
+  else if(again&&e.code==='offline')toast('Still offline.');
  }).then(function(){S.busy=false;busyIcon(false);render()})}
 
 function loadMore(){
