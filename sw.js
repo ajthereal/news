@@ -3,7 +3,7 @@
    so the page can say it is showing the saved copy. Photos from other sites are never cached here. */
 var V='news-v1',DATA='news-data';
 var FILES=['./','index.html','css/app.css?v=1','js/app.js?v=1','manifest.webmanifest','icons/icon-192.png','icons/apple-touch-icon.png'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
+self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES.map(function(f){return new Request(f,{cache:'reload'})}))})/* reload: skip the browser cache so an update never stores old files */.then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V&&x!==DATA}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 function fromCopy(key){
  return caches.open(DATA).then(function(c){return c.match(key)}).then(function(h){
