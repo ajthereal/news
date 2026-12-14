@@ -88,8 +88,12 @@ h1{font:700 40px/1.02 var(--serif);letter-spacing:-.6px;margin-top:4px}
 
 /* end of feed */
 .end{margin-top:34px;text-align:center}
-.end p{color:var(--mute);font:italic 16px/1.4 var(--serif);padding:8px 0}
-.end p::before{content:"";display:block;width:40px;height:1px;background:var(--rule);margin:0 auto 18px}
+#sentinel{height:1px}
+#endx{min-height:48px}/* keeps the page height steady while the end line changes */
+.end .note{margin:0 0 12px;text-align:left}
+.end .fin{color:var(--mute);font:italic 16px/1.4 var(--serif);padding:8px 0}
+.end .fin::before{content:"";display:block;width:40px;height:1px;background:var(--rule);margin:0 auto 18px}
+.wait{display:block;padding:14px 0;color:var(--mute);font-size:14px}
 
 #toast{position:fixed;left:50%;bottom:calc(var(--safe-b) + 24px);transform:translate(-50%,16px);z-index:20;width:max-content;max-width:min(90vw,440px);padding:12px 18px;background:var(--toast);color:var(--toast-ink);font-size:15px;line-height:1.4;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
