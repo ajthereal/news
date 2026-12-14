@@ -1,0 +1,23 @@
+/* News Watch offline shell. The app files are kept so it opens without a connection (bump V when any file changes).
+   data/*.json: network first; when there is no connection the saved copy is returned, marked with X-News-Cache: 1
+   so the page can say it is showing the saved copy. Photos from other sites are never cached here. */
+var V='news-v1',DATA='news-data';
+var FILES=['./','index.html','css/app.css?v=1','js/app.js?v=1','manifest.webmanifest','icons/icon-192.png','icons/apple-touch-icon.png'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V&&x!==DATA}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
+function fromCopy(key){
+ return caches.open(DATA).then(function(c){return c.match(key)}).then(function(h){
+  if(!h)return Response.error();
+  return h.text().then(function(t){return new Response(t,{status:200,headers:{'Content-Type':'application/json','X-News-Cache':'1'}})})})}
+self.addEventListener('fetch',function(e){
+ var u=new URL(e.request.url);
+ if(e.request.method!=='GET'||u.origin!==location.origin)return;
+ if(/\/data\/[^/]+\.json$/.test(u.pathname)){
+  var key=u.origin+u.pathname;
+  e.respondWith(fetch(e.request).then(function(r){
+   if(r.ok){var c=r.clone();caches.open(DATA).then(function(x){return x.put(key,c)})}
+   return r},function(){return fromCopy(key)}));
+  return}
+ /* the page itself: network first so a new version shows up, the saved one when offline */
+ if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(function(r){var c=r.clone();caches.open(V).then(function(x){x.put('index.html',c)});return r}).catch(function(){return caches.match('index.html')}));return}
+ e.respondWith(caches.match(e.request).then(function(h){return h||fetch(e.request)}))});

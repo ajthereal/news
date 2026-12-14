@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>News Watch</title>
+<meta name="description" content="AJ's daily news: business, health research, Nu Skin and the industry.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="News">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+<header class="mast">
+ <div class="mast-top">
+  <span class="tag">Daily</span>
+  <button class="ib" id="refresh" data-a="refresh" aria-label="Refresh">
+   <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5"/><path d="M19.5 4v4.5H15"/></svg>
+  </button>
+ </div>
+ <h1>News Watch</h1>
+ <p class="upd" id="upd">&nbsp;</p>
+ <p class="stale" id="stale" hidden></p>
+</header>
+<nav class="chips" id="chips" aria-label="Sections"></nav>
+<main id="main" aria-live="polite"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="msg">News Watch needs JavaScript turned on.</p></noscript>
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
