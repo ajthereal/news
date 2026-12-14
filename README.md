@@ -10,8 +10,9 @@ Live at https://ajthereal.github.io/news/ (GitHub Pages, plain HTML/CSS/JS, no b
 - `data/YYYY-MM.json`: `{"month": "YYYY-MM", "items": [...]}`, one file per month.
 - The same rows are kept in the Google Sheet "HQ Data", tab `news`, as the master history. The app never reads or writes the Sheet.
 
-Item fields (also the Sheet column order): `id, day, section, headline, summary, who, line, source, url, published, kind, img, img_fallback, img_credit, added`.
+Item fields (also the Sheet column order): `id, day, section, headline, summary, who, line, source, url, published, kind, img, img_fallback, img_credit, added, hidden`.
 `section` is `business`, `health`, `nuskin` or `industry`; `kind` is `news`, `plan` or `study`.
+`hidden` is optional: when it is `true` (or the text `TRUE`/`true`, as the Sheet writes it) the app skips the item completely, so it is neither shown nor counted. Use it to take a story out without deleting its row.
 
 The files in `data/` hold the real daily stories, written by the daily update below. Don't edit them by hand.
 

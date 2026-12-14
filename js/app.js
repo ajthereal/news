@@ -68,6 +68,7 @@ function cachedNote(){return navigator.onLine===false?"You're offline. Showing t
 
 function cleanItem(x){
  if(!x||typeof x!=='object')return null;
+ if(x.hidden===true||/^true$/i.test(str(x.hidden)))return null;/* hidden: taken out of the feed without deleting the row */
  var o={id:str(x.id),day:str(x.day),section:str(x.section).toLowerCase(),headline:str(x.headline),summary:str(x.summary),who:str(x.who),line:str(x.line),
   source:str(x.source),url:safeUrl(x.url),published:str(x.published),kind:str(x.kind).toLowerCase(),img:safeUrl(x.img),img_fallback:safeUrl(x.img_fallback),img_credit:str(x.img_credit),added:str(x.added)};
  if(!o.id||!o.headline||!parseDay(o.day)||!LABEL[o.section])return null;
